@@ -260,10 +260,15 @@ function TrulyUnlimited() {
               className="h-4 w-4 flex-none text-indigo-400"
               aria-hidden="true"
             />
-            {perk}
+            <span>
+              {perk}<sup className="text-[0.65em] leading-none">*</sup>
+            </span>
           </li>
         ))}
       </ul>
+      <p className="mt-2 text-xs italic text-gray-500">
+        * Unlimited within the capacity of your enrolled servers.
+      </p>
     </div>
   );
 }
