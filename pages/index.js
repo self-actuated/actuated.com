@@ -1,133 +1,47 @@
-import Link from 'next/link';
+import Head from 'next/head'
+import Link from 'next/link'
+import { useState } from 'react'
+import AgentSession from '../components/AgentSession'
+import site from '../styles/site.module.css'
+import styles from '../styles/home-2026.module.css'
 
-import Faq from '../components/faq'
-import Solutions from '../components/solutions'
-import Cta from '../components/cta'
-import Testimonial from '../components/testimonial'
-import TestimonialPrimary from '../components/testimonial-primary'
-import GitHubQuote from '../components/GitHubQuote'
-import BlogRollup from '../components/rollup'
-// import Subscribe from '../components/subscribe'
-import { getRollupPosts } from '../lib/posts';
+const skillsURL = 'https://github.com/self-actuated/agent-skills'
+const cliURL = 'https://github.com/self-actuated/actuated-cli'
+const questions = [
+  ['What do we maintain?', 'You maintain your hosts, network connectivity, and capacity. Actuated manages the control plane, runner provisioning, and Linux base-image updates. For macOS, you prepare your own base image with our tools.'],
+  ['How much can we run?', 'Linux concurrency depends on your enrolled CPU and RAM. Each Mac supports up to two concurrent macOS job VMs. Jobs wait when matching capacity is full. Actuated does not charge per build minute.'],
+  ['What support is included?', 'Self-service includes community support on a best-effort basis via email. Custom plans are available for hands-on assistance and other support requirements.'],
+]
 
-export default function Home({ rollupPosts }) {
-  return (
-    <>
-      <div>
-        {/* Hero card */}
-        <div className="relative">
-          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gray-100" />
-          <div className="mx-auto max-w-7xl sm:px-6 lg:px-8">
-            <div className="relative shadow-xl sm:overflow-hidden sm:rounded-2xl">
-              <div className="absolute inset-0">
-                <img
-                  className="h-full w-full object-cover"
-                  src="https://images.unsplash.com/photo-1521737852567-6949f3f9f2b5?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=2830&q=80&sat=-100"
-                  alt="The team working collaborating on a project"
-                />
-                <div className="absolute inset-0 bg-indigo-700 mix-blend-multiply" />
-              </div>
-              <div className="relative px-4 py-16 sm:px-6 sm:py-24 lg:py-32 lg:px-8">
-                <h1 className="text-center text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-                  <span className="block text-white">Blazing fast CI</span>
-                  <span className="block text-indigo-200">without the management overheads.</span>
-                </h1>
-                <p className="mx-auto mt-6 max-w-lg text-center text-xl text-indigo-200 sm:max-w-3xl">
-                  Standard hosted runners are slow and expensive, larger runners cost even more.
-                  </p>
-                <p className="mx-auto mt-6 max-w-lg text-center text-xl text-indigo-200 sm:max-w-3xl">
-                  Actuated runs on your own infrastructure with flexible pricing, low management and secure isolation with Firecracker.
-                </p>
-                <div className="mx-auto mt-10 max-w-sm sm:flex sm:max-w-none sm:justify-center">
-                  <div className="space-y-4 sm:mx-auto sm:inline-grid sm:grid-cols-2 sm:gap-5 sm:space-y-0">
-                    <Link
-                      href="/pricing"
-                      className="flex items-center justify-center rounded-md border border-transparent bg-white px-4 py-3 text-base font-medium text-indigo-700 shadow-sm hover:bg-indigo-50 sm:px-8"
-                    >
-                      Get started
-                    </Link>
-                    <Link
-                      href="https://www.youtube.com/watch?v=2o28iUC-J1w"
-                      className="flex items-center justify-center rounded-md border border-transparent bg-indigo-500 bg-opacity-60 px-4 py-3 text-base font-medium text-white shadow-sm hover:bg-opacity-70 sm:px-8"
-                    >
-                      Live demo
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Logo cloud */}
-        <div className="bg-gray-100">
-      
-          <div className="mx-auto max-w-7xl py-10 px-4 sm:px-6 lg:px-8">
-            <p className="text-center text-base font-semibold text-gray-500 ">
-              Trusted by a growing number of companies
-            </p>
-            <div className="mt-6 justify-center grid grid-cols-12 gap-8 md:grid-cols-12 lg:grid-cols-12 content-evenly">
-
-              <div className="col-span-12 flex justify-center md:col-span-3 lg:col-span-3">
-                <img className="h-12" src="./images/balena-logo.png" alt="Balena.io" />
-              </div>
-
-              <div className="col-span-12 flex justify-center md:col-span-3 lg:col-span-3">
-                <img className="h-12" src="./images/calyptia.png" alt="Calyptia - Observability, simplified" />
-              </div>
-
-              <div className="col-span-12 flex justify-center md:col-span-3 lg:col-span-3">
-                <img className="h-12" src="./images/cncf.png" alt="Cloud Native Computing Foundation (CNCF)" />
-              </div>
-
-              <div className="col-span-12 flex justify-center md:col-span-3 lg:col-span-3">
-                <img className="h-12" src="./images/openfaas_light.png" alt="OpenFaaS Ltd" />
-              </div>
-
-              <div className="col-span-12 flex justify-center md:col-span-3 lg:col-span-3">
-                <img className="h-12" src="./images/kubiya-actuated.png" alt="Kubiya.ai" />
-              </div>
-
-              <div className="col-span-12 flex justify-center md:col-span-3 lg:col-span-3">
-                <img className="h-12" src="./images/thg-logo.png" alt="The Hut Group" />
-              </div>
-
-
-              <div className="col-span-12 flex justify-center md:col-span-3 lg:col-span-3">
-                <img className="h-12" src="./images/toolpath.png" alt="Toolpath" />
-              </div>
-
-              <div className="col-span-12 flex justify-center md:col-span-3 lg:col-span-3">
-                <img className="h-12" src="./images/waffle-labs.png" alt="Waffle Labs" />
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </div>
-      <TestimonialPrimary></TestimonialPrimary>
-
-      <Solutions></Solutions>
-
-      <BlogRollup posts={rollupPosts}></BlogRollup>
-
-      <Testimonial></Testimonial>
-
-      <Faq></Faq>
-
-      <GitHubQuote></GitHubQuote>
-
-      <Cta></Cta>
-    </>
-  )
+function AgentSetup() {
+  const [status, setStatus] = useState('')
+  async function copy() {
+    try { await navigator.clipboard.writeText('npx skills add self-actuated/agent-skills'); setStatus('Copied to clipboard') }
+    catch { setStatus('Select and copy the command above.') }
+  }
+  return <section className={styles.agentSetup} id="agent-tools">
+    <div><h2>Give your coding agent access to CI.</h2><p>Check queues and runners, read logs, profile Linux jobs, and prepare workflow fixes.</p><p className={styles.compatibility}>For Claude Code, Codex, Cursor, and OpenCode.</p><div className={styles.links}><a href={skillsURL}>Install the skill</a><a href={cliURL}>Read the CLI reference</a></div></div>
+    <div className={styles.install}><p>Install the Actuated skill</p><div><code>npx skills add self-actuated/agent-skills</code><button onClick={copy} aria-label="Copy agent skill installation command">{status === 'Copied to clipboard' ? 'Copied' : 'Copy'}</button></div><p className={styles.installNote}>Then authenticate actuated-cli for your organisation.</p><span role="status">{status}</span></div>
+  </section>
 }
 
-export async function getStaticProps() {  
-  return {
-    props: {
-      rollupPosts: getRollupPosts(6)
-    },
-  };
+function WorkflowExample() {
+  const [platform, setPlatform] = useState('linux')
+  const mac = platform === 'macos'
+  return <section className={styles.workflowSection} id="runners">
+    <div><h2>Keep your GitHub workflow.</h2><p>Change the runner label. Your actions and build commands stay in place.</p><p className={styles.compatibility}>Linux: x86_64 or Arm.<br />macOS: Apple Silicon.</p>{mac && <p className={styles.compatibility}>Prepare your macOS base image first. Up to two concurrent jobs per Mac.</p>}<a className={site.textLink} href={mac ? 'https://docs.actuated.com/install-macos-agent/' : 'https://docs.actuated.com/install-agent/'}>Set up {mac ? 'macOS' : 'Linux'} runners</a></div>
+    <div className={styles.diffBlock}><div className={styles.diffHeader}><span>build.yml</span><div aria-label="Workflow platform">{['linux', 'macos'].map((value) => <button key={value} aria-pressed={platform === value} onClick={() => setPlatform(value)}>{value === 'linux' ? 'Linux' : 'macOS'}</button>)}</div></div><pre aria-label={`${mac ? 'macOS' : 'Linux'} runner workflow diff`}><code><span>  jobs:{'\n'}    build:{'\n'}</span><span className={styles.removed}>−     runs-on: {mac ? 'macos-latest' : 'ubuntu-latest'}{'\n'}</span><span className={styles.added}>+     runs-on: {mac ? 'actuated-macos-arm64-4cpu-8gb' : 'actuated-4cpu-8gb'}{'\n'}</span><span>      steps:{'\n'}        # Your existing build steps</span></code></pre></div>
+  </section>
 }
 
-
+export default function Home() {
+  return <div className={styles.home}>
+    <Head><title>Actuated — Managed GitHub Actions runners on your servers</title><meta name="description" content="Run GitHub Actions on your own Linux and Apple Silicon servers. Actuated manages runner provisioning, with CLI and agent skills to inspect and tune your builds." key="description" /><meta property="og:title" content="Actuated — Managed GitHub Actions runners on your servers" key="og_title" /><meta property="twitter:title" content="Actuated — Managed GitHub Actions runners on your servers" key="tw_title" /><meta property="og:description" content="You bring the servers. We run your CI. Linux and macOS runners for GitHub Actions, with a fresh VM for every job." key="og_description" /><meta property="twitter:description" content="You bring the servers. We run your CI. Linux and macOS runners for GitHub Actions, with a fresh VM for every job." key="tw_description" /></Head>
+    <section className={styles.hero}><div className={styles.heroCopy}><p className={site.pageLabel}>Actuated for GitHub Actions</p><h1>You bring the servers.<br />We run your CI.</h1><p className={styles.heroDescription}>Linux and macOS runners for GitHub Actions. A fresh VM for every job, with runner management handled by Actuated.</p><div className={styles.actions}><Link href="/pricing" className={site.button}>See plans</Link><a href="#agent-tools" className={site.secondaryButton}>Add the agent skill</a></div><p className={styles.heroTerms}>From $150 USD/month, plus your hardware and hosting.</p></div><AgentSession /></section>
+    <AgentSetup />
+    <WorkflowExample />
+    <section className={styles.responsibilities}><div><h2>A fresh VM for each job.</h2><p>Each job runs once, then its VM is removed.</p></div><dl><div><dt>Actuated manages</dt><dd>Runner provisioning, the control plane, and Linux image updates.</dd></div><div><dt>You provide</dt><dd>Hosts, network connectivity, and capacity. Prepare your macOS base image with our tools.</dd></div></dl></section>
+    <section className={styles.pricingStrip}><div><h2>Flat monthly pricing</h2><p><strong>$150/month</strong> for your first server. <strong>$125/month</strong> for each additional server.</p><span>USD. Hardware and hosting are separate. Usage is limited by your enrolled capacity.</span></div><Link href="/pricing" className={site.button}>See pricing</Link></section>
+    <section className={styles.faqSection}><div><h2>Before you get started</h2><a href="https://docs.actuated.com/faq/" className={site.textLink}>Read the full FAQ</a></div><div className={styles.questions}>{questions.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></section>
+  </div>
+}
