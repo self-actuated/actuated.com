@@ -1,0 +1,54 @@
+.home { max-width:var(--layout-width); margin:auto; padding:0 var(--page-gutter) 40px; }
+.home h1, .home h2, .home p { margin:0; }
+.home h2 { font-size:1.625rem; line-height:1.3; letter-spacing:-.025em; font-weight:600; }
+.hero, .agentSetup, .workflowSection, .responsibilities, .faqSection { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:40px; }
+.hero { padding:35px 0 38px; align-items:center; border-top:1px solid var(--line); }
+.heroCopy > p:first-child { margin-bottom:12px; }
+.hero h1 { font-size:clamp(2.125rem,4vw,3.125rem); line-height:1.14; letter-spacing:-.035em; font-weight:650; max-width:520px; }
+.heroDescription { font-size:1.0625rem; line-height:1.7; color:var(--muted); margin-top:22px !important; max-width:49ch; }
+.actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:25px; }
+.heroTerms { margin-top:19px !important; font-size:.8125rem; line-height:1.7; color:var(--muted); }
+.agentSetup { padding:29px 0; border-top:1px solid var(--line); align-items:center; scroll-margin-top:20px; }
+.agentSetup p, .workflowSection p, .responsibilities p { color:var(--muted); font-size:1rem; line-height:1.7; margin-top:13px; }
+.agentSetup .compatibility, .workflowSection .compatibility { font-size:.875rem; margin-top:12px; }
+.links { display:flex; flex-wrap:wrap; gap:22px; margin-top:12px; }
+.links a { color:var(--blue); font-size:.875rem; font-weight:600; text-decoration:underline; text-underline-offset:4px; min-height:36px; display:inline-flex; align-items:center; }
+.install { padding:21px; border:1px solid var(--line); border-radius:8px; background:#f7f9fd; min-width:0; }
+.install > p:first-child { margin:0 0 13px; font-size:.875rem; color:var(--ink); font-weight:600; }
+.install > div { display:flex; justify-content:space-between; align-items:center; gap:12px; background:#fff; border:1px solid #cdd5e3; padding:12px; border-radius:5px; }
+.install code { min-width:0; overflow-wrap:break-word; color:#344054; font:.8125rem/1.7 ui-monospace,SFMono-Regular,monospace; }
+.install button { color:var(--blue); font-size:.8125rem; font-weight:600; padding:5px 0 5px 8px; }
+.install .installNote { font-size:.8125rem; margin-top:13px; }
+.install > span { display:block; font-size:.8125rem; color:var(--blue); min-height:20px; margin-top:5px; }
+.workflowSection { padding:30px 0; border-top:1px solid var(--line); align-items:center; scroll-margin-top:20px; }
+.workflowSection > div:first-child { max-width:400px; }
+.workflowSection > div:first-child > a { margin-top:12px; }
+.diffBlock { min-width:0; background:#fff; border:1px solid #d1d9e8; border-radius:8px; overflow:hidden; }
+.diffHeader { display:flex; justify-content:space-between; align-items:center; gap:15px; padding:11px 16px; background:#f7f9fd; border-bottom:1px solid var(--line); font-size:.8125rem; color:var(--muted); }
+.diffHeader > div { display:flex; gap:20px; }
+.diffHeader button { font-size:.875rem; padding:5px 0; color:var(--muted); border-bottom:2px solid transparent; }
+.diffHeader button[aria-pressed='true'] { color:var(--blue); border-color:var(--blue); }
+.diffBlock pre { margin:0; padding:14px 0; overflow-x:auto; color:#344054; font:.875rem/1.9 ui-monospace,SFMono-Regular,monospace; }
+.diffBlock code { font:inherit; }
+.diffBlock code > span { display:block; padding:0 14px; white-space:pre; }
+.removed { color:#963e3a; background:#fff0ee; }
+.added { color:#27653d; background:#eaf6ed; }
+.responsibilities { padding:27px 0; border-top:1px solid var(--line); }
+.responsibilities dl { margin:0; }
+.responsibilities dl > div + div { margin-top:18px; }
+.responsibilities dt { font-size:.875rem; font-weight:600; }
+.responsibilities dd { margin:6px 0 0; color:var(--muted); font-size:1rem; line-height:1.7; }
+.pricingStrip { display:flex; align-items:center; justify-content:space-between; gap:26px; padding:23px; margin-top:3px; border:1px solid var(--line); border-radius:8px; background:#f7f9fd; }
+.pricingStrip h2 { font-size:1.375rem; }
+.pricingStrip p { margin-top:10px; color:var(--ink); font-size:1rem; line-height:1.7; }
+.pricingStrip strong { font-weight:600; }
+.pricingStrip > div > span { display:block; font-size:.8125rem; line-height:1.7; color:var(--muted); margin-top:9px; }
+.pricingStrip > a { flex:none; }
+.faqSection { padding:33px 0 0; }
+.faqSection > div:first-child > a { margin-top:12px; }
+.questions details { border-bottom:1px solid var(--line); }
+.questions details:first-child { border-top:1px solid var(--line); }
+.questions summary { cursor:pointer; font-size:1rem; font-weight:550; padding:16px 22px 16px 0; }
+.questions details p { padding-bottom:18px; font-size:1rem; color:var(--muted); line-height:1.75; }
+@media(max-width:1000px) { .hero, .agentSetup, .workflowSection, .responsibilities, .faqSection { gap:26px; } .hero h1 { font-size:2.5rem; } .diffBlock pre { font-size:.8125rem; } }
+@media(max-width:760px) { .home { padding-bottom:30px; } .hero, .agentSetup, .workflowSection, .responsibilities, .faqSection { grid-template-columns:1fr; gap:24px; } .hero { padding:26px 0 30px; } .hero h1 { font-size:2.375rem; } .heroDescription { font-size:1rem; margin-top:18px !important; } .actions { margin-top:21px; } .agentSetup, .workflowSection, .responsibilities { padding:26px 0; } .install { padding:17px; } .install code { font-size:.8125rem; } .workflowSection > div:first-child { max-width:none; } .diffHeader { padding:10px 13px; } .diffBlock pre { font-size:.8125rem; } .diffBlock code > span { padding-inline:11px; } .pricingStrip { padding:20px; flex-direction:column; align-items:flex-start; gap:17px; } .faqSection { padding-top:27px; } }

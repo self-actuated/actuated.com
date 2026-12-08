@@ -1,21 +1,22 @@
 import { useState, useEffect } from "react";
 import { CheckIcon } from "@heroicons/react/20/solid";
+import styles from "../styles/pricing.module.css";
 
 function Card({ children, borderStyle = "default" }) {
-  let borderClass = "ring-1 ring-gray-200";
+  let borderClass = "";
 
   switch (borderStyle) {
     case "default":
-      borderClass = "ring-1 ring-gray-200";
+      borderClass = "";
       break;
     case "highlight":
-      borderClass = "ring-2 ring-indigo-600";
+      borderClass = styles.highlight;
       break;
   }
 
   return (
     <div
-      className={`mx-auto mt-4 max-w-2xl rounded-xl ${borderClass} lg:mx-0 lg:flex lg:max-w-none`}
+      className={`${styles.card} mx-auto mt-4 max-w-2xl ${borderClass} lg:mx-0 lg:flex lg:max-w-none`}
     >
       <div className="px-8 sm:px-10 py-8 lg:flex-auto">{children}</div>
     </div>
@@ -25,12 +26,7 @@ function Card({ children, borderStyle = "default" }) {
 function PricingTable({ prices }) {
   return (
     <table className="mt-2 w-full whitespace-nowrap text-left text-sm/6">
-      <colgroup>
-        <col className="w-full" />
-        <col />
-        <col />
-        <col />
-      </colgroup>
+
       <thead className="border-b border-gray-200 text-gray-900">
         <tr>
           <th scope="col" className="px-0 py-3 font-semibold">
@@ -85,7 +81,8 @@ function PricingTable({ prices }) {
 }
 
 function Input({
-  name,
+  id,
+  name = id,
   label,
   value,
   onChange,
@@ -122,7 +119,7 @@ function Input({
             type="number"
             inputMode="numeric"
             placeholder="0"
-            aria-describedby={leadingAddon ? `${name}-addon` : undefined}
+            aria-describedby={trailingAddon ? `${name}-addon` : undefined}
             className="block min-w-0 grow py-1.5 pl-1 pr-3 text-base text-gray-900 placeholder:text-gray-400 focus:outline focus:outline-0  disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500 disabled:outline-gray-200 sm:text-sm/6"
             onChange={onChange && ((e) => onChange(e.target.value))}
             disabled={disabled}
@@ -168,7 +165,7 @@ const plans = [
     price: 0,
     isEnterprise: true,
     enterpriseFeatures: [
-      "Unlimited servers across multiple GitHub organizations",
+      "Unlimited servers across multiple GitHub organisations",
       "Gain visibility and control over all CI/CD jobs",
       "Egress filtering for HTTPS and DNS",
       "Private peering for agents",
@@ -185,9 +182,11 @@ function Slider({ value, onChange, steps, labels }) {
   const max = steps.length - 1;
   return (
     <div className="w-full">
-      <div className="relative">
+      <div className={styles.desktopSlider}>
         <input
           type="range"
+          aria-label="Number of enrolled servers"
+          aria-valuetext={steps[value].name}
           min="0"
           max={max}
           value={value}
@@ -212,6 +211,7 @@ function Slider({ value, onChange, steps, labels }) {
           ))}
         </div>
       </div>
+      <select className={styles.mobileSelect} aria-label="Choose a server count" value={value} onChange={(event) => onChange(steps[Number(event.target.value)])}>{steps.map((plan, index) => <option key={plan.name} value={index}>{plan.name}</option>)}</select>
     </div>
   );
 }
@@ -249,7 +249,7 @@ const globalPerks = [
 function TrulyUnlimited() {
   return (
     <div>
-      <p className="text-sm/6 font-semibold text-gray-900">Truly unlimited</p>
+      <p className="text-sm/6 font-semibold text-gray-900">Included usage</p>
       <ul className="mt-2 space-y-1">
         {globalPerks.map((perk) => (
           <li
@@ -283,7 +283,7 @@ function GitHubLogo() {
 
 function PricingSummary({ summary }) {
   return (
-    <div className="rounded-2xl bg-gray-50 py-6 px-6 ring-1 ring-inset ring-gray-900/5">
+    <div className={`${styles.summary} py-6 px-6`}>
       <div className="max-w-xs">
         <p className="text-base font-semibold text-indigo-600">
           {summary.plan.isEnterprise ? "Actuated Custom" : "Actuated + GitHub.com"}
@@ -302,9 +302,9 @@ function PricingSummary({ summary }) {
                   {summary.plan.servers > 1 ? "s" : ""}
                 </li>
                 <li className="text-sm text-gray-600">
-                  Reports across organisation, repos, & users
+                  Reports across organisations, repositories, and users
                 </li>
-                <li className="text-sm text-gray-600">Debug jobs via SSH</li>
+                <li className="text-sm text-gray-600">SSH debugging for Linux jobs</li>
                 <li className="text-sm text-gray-600">
                   Prometheus metrics for servers and jobs
                 </li>
@@ -364,11 +364,11 @@ function PricingSummary({ summary }) {
               </p>
             </>
           )}
-          <div className="mt-6 flex items-baseline gap-x-2">
+          <div className={styles.summaryActions}>
             {!summary.plan.isEnterprise && (
               <a
                 href={`${CHECKOUT_URL}?quantity=${summary.plan.servers}`}
-                className="inline w-48 mr-8 rounded-md bg-indigo-600 px-6 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                className="inline rounded-md bg-indigo-600 px-6 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
               >
                 Checkout
               </a>
@@ -377,8 +377,8 @@ function PricingSummary({ summary }) {
               href="https://forms.gle/8XmpTTWXbZwWkfqT6"
               className={
                 summary.plan.isEnterprise
-                  ? "inline w-48 rounded-md bg-indigo-600 px-6 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-                  : "inline-block w-48 text-center rounded-md border border-transparent bg-white px-4 py-2 text-sm font-medium text-indigo-700 shadow-sm hover:bg-indigo-50 sm:px-8"
+                  ? "inline rounded-md bg-indigo-600 px-6 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                  : "inline-block text-center rounded-md border border-transparent bg-white px-4 py-2 text-sm font-medium text-indigo-700 shadow-sm hover:bg-indigo-50 sm:px-8"
               }
             >
               Talk to us
@@ -393,23 +393,23 @@ function PricingSummary({ summary }) {
 const githuActionPrices = [
   {
     name: "2-core",
-    costPerMinute: 0.008,
+    costPerMinute: 0.006,
   },
   {
     name: "4-core",
-    costPerMinute: 0.016,
+    costPerMinute: 0.012,
   },
   {
     name: "8-core",
-    costPerMinute: 0.032,
+    costPerMinute: 0.022,
   },
   {
     name: "16-core",
-    costPerMinute: 0.064,
+    costPerMinute: 0.042,
   },
   {
     name: "32-core",
-    costPerMinute: 0.128,
+    costPerMinute: 0.082,
   },
 ];
 
@@ -444,17 +444,17 @@ function calculateRunnerPricing(minutesTotal, actuatedPlanPrice) {
 }
 
 function PlanCard({ plans, selectedPlan, onSelectPlan, summary }) {
-  const heading = selectedPlan.isEnterprise ? "Enterprise Plan" : "Self-Service Plan for GitHub.com";
+  const heading = selectedPlan.isEnterprise ? "Custom plan" : "Self-service for GitHub.com";
   const tagline = selectedPlan.isEnterprise
-    ? "Enterprise-grade security and scalability with custom pricing."
-    : "Flat rate per server: $150 for the first, $125 for each additional.";
+    ? "Larger fleets and tailored support."
+    : "Self-service for 1–10 servers: $150 for the first, $125 for each additional.";
   return (
     <Card>
-      <div className="flex flex-col lg:flex-row gap-4 justify-between">
+      <div className={styles.planGrid}>
         <div className="lg:max-w-xl">
-          <h3 className="text-xl font-semibold tracking-tight text-gray-900">
+          <h2 className="text-xl font-semibold tracking-tight text-gray-900">
             {heading}
-          </h3>
+          </h2>
           <p className="mt-1 text-base leading-7 text-gray-600">{tagline}</p>
           <div className="mt-4">
             <TrulyUnlimited />
@@ -496,14 +496,13 @@ function ComparisonSection({
   runnerPricing,
 }) {
   return (
-    <div className="mt-4 space-y-4">
+    <div className={styles.comparisonBody}>
       <Card>
         <h3 className="text-xl font-semibold tracking-tight text-gray-900">
-          How does this compare to GitHub's Hosted Runners?
+          Compare the platform fees
         </h3>
         <p className="mt-1 text-base leading-7 text-gray-600">
-          Most teams know roughly how often CI runs and how long their builds
-          take. Tweak the numbers to match your workload.
+          Estimate your build minutes to compare fees. The Actuated column excludes your hardware and hosting costs. GitHub rates shown are for Linux x64, before any included minutes or discounts.
         </p>
         <div className="mt-4 space-y-3">
           <div className="flex flex-col sm:flex-row gap-2">
@@ -543,14 +542,16 @@ function ComparisonSection({
           </div>
 
           <p className="text-sm text-gray-500 max-w-lg">
-            Get your exact number with{" "}
+            Find your usage with{" "}
             <a
               href="https://github.com/self-actuated/actions-usage"
               className="text-indigo-600 hover:text-indigo-500 underline decoration-1 hover:decoration-2"
             >
               our free actions-usage tool
-            </a>{" "}
-            — takes 30 seconds.
+            </a>.
+          </p>
+          <p className="text-sm text-gray-500">
+            <a href="https://docs.github.com/en/billing/reference/actions-runner-pricing" className="text-indigo-600 underline">GitHub rate source</a> · checked 4 December 2026.
           </p>
         </div>
       </Card>
@@ -632,7 +633,7 @@ function PriceCalculator() {
         summary={summary}
       />
       {!selectedPlan.isEnterprise && (
-        <ComparisonSection
+        <details className={styles.comparisonDisclosure}><summary>Compare with GitHub-hosted runners</summary><ComparisonSection
           servers={selectedPlan.servers}
           jobs={jobs}
           setJobs={setJobs}
@@ -641,7 +642,7 @@ function PriceCalculator() {
           minutesTotal={minutesTotal}
           setMinutesTotal={setMinutesTotal}
           runnerPricing={runnerPricing}
-        />
+        /></details>
       )}
     </div>
   );
