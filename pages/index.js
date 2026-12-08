@@ -41,7 +41,7 @@ export default function Home() {
     <AgentSetup />
     <WorkflowExample />
     <section className={styles.responsibilities}><div><h2>A fresh VM for each job.</h2><p>Each job runs once, then its VM is removed.</p></div><dl><div><dt>Actuated manages</dt><dd>Runner provisioning, the control plane, and Linux image updates.</dd></div><div><dt>You provide</dt><dd>Hosts, network connectivity, and capacity. Prepare your macOS base image with our tools.</dd></div></dl></section>
-    <section className={styles.pricingStrip}><div><h2>Flat monthly pricing</h2><p><strong>$150/month</strong> for your first server. <strong>$125/month</strong> for each additional server.</p><span>USD. Hardware and hosting are separate. Usage is limited by your enrolled capacity.</span></div><Link href="/pricing" className={site.button}>See pricing</Link></section>
+    <section className={styles.pricingStrip}><div><h2>Flat monthly pricing</h2><p><strong>$150/month</strong> for your first server. <strong>$125/month</strong> for each additional server, up to 10 servers in total.</p><span>USD. Hardware and hosting are separate. Usage is limited by your enrolled capacity.</span></div><Link href="/pricing" className={site.button}>See pricing</Link></section>
     <section className={styles.faqSection}><div><h2>Before you get started</h2><a href="https://docs.actuated.com/faq/" className={site.textLink}>Read the full FAQ</a></div><div className={styles.questions}>{questions.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></section>
   </div>
 }

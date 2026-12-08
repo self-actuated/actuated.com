@@ -71,8 +71,9 @@ export default function AgentSession() {
   }
 
   return <section className={styles.session} ref={frame} aria-label="Illustrative agent workflow">
+    <div className={styles.transcript}><h2>Example: diagnose and fix a CI failure</h2><p>This is an illustrative, abridged workflow.</p><p>{prompt}</p>{scenes.map((scene) => <div key={scene.title}><h3>{scene.title}</h3><ol>{scene.lines.map((line, i) => <li key={i}>{line.text}</li>)}</ol></div>)}</div>
     <div className={styles.topbar}><strong>agent · CI</strong><button onClick={() => setPlaying(!playing)}>{playing ? 'Pause' : 'Play'}</button><button onClick={replay}>Replay</button></div>
-    <div className={styles.terminal}>
+    <div className={styles.terminal} aria-hidden="true">
       <div className={styles.prompt}><span aria-hidden="true">❯</span><p>{prompt.slice(0, typed)}{playing && typed < prompt.length && <span className={styles.cursor} aria-hidden="true" />}</p></div>
       <div className={styles.scenes}>{scenes.map((scene, index) => <div className={`${styles.scene} ${current.scene !== index ? styles.pending : ''}`} key={scene.title} aria-hidden={current.scene !== index} aria-label={scene.title}>
         {scene.lines.map((line, i) => <div key={i} className={`${styles.line} ${styles[line.type]} ${current.scene === index && i >= current.count ? styles.pending : ''}`} aria-hidden={current.scene !== index || i >= current.count}>{line.type === 'tool' && <span className={styles.toolMarker} aria-hidden="true">●</span>}<span>{line.text}</span></div>)}
