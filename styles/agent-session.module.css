@@ -29,3 +29,5 @@
 .footer > span { color:#a6b4c9; }
 @media(max-width:760px) { .topbar { padding-inline:14px; } .terminal { padding:16px; } .prompt { min-height:65px; } .footer { padding-inline:14px; } .footer nav { gap:15px; } }
 @media(prefers-reduced-motion:reduce) { .cursor { animation:none; } }
+
+.transcript { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); clip-path:inset(50%); white-space:nowrap; border:0; }

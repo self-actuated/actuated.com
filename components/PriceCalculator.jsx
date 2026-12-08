@@ -186,6 +186,7 @@ function Slider({ value, onChange, steps, labels }) {
         <input
           type="range"
           aria-label="Number of enrolled servers"
+          aria-valuetext={steps[value].name}
           min="0"
           max={max}
           value={value}
@@ -446,7 +447,7 @@ function PlanCard({ plans, selectedPlan, onSelectPlan, summary }) {
   const heading = selectedPlan.isEnterprise ? "Custom plan" : "Self-service for GitHub.com";
   const tagline = selectedPlan.isEnterprise
     ? "Larger fleets and tailored support."
-    : "Flat rate per server: $150 for the first, $125 for each additional.";
+    : "Self-service for 1–10 servers: $150 for the first, $125 for each additional.";
   return (
     <Card>
       <div className={styles.planGrid}>

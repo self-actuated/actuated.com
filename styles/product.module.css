@@ -38,3 +38,5 @@
 .documentLinks > a:hover { color:var(--blue); }
 @media(max-width:1000px) { .hero, .split { gap:26px; } }
 @media(max-width:760px) { .hero, .split { grid-template-columns:1fr; gap:24px; padding:26px 0; } .hero h1 { font-size:2.375rem; } .hero > div > p:not(:first-child) { font-size:1rem; margin-top:17px; } .hero .compatibility { font-size:.875rem; } .contact { flex-direction:column; align-items:flex-start; gap:20px; } .comparison { padding:20px; } .codePanel pre { font-size:.8125rem; } }
+
+.demo .demoFrame > button:focus-visible { outline:3px solid #8188ee; outline-offset:-5px; }

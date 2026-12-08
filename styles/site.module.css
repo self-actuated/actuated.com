@@ -1,4 +1,4 @@
-.site { --layout-width:1120px; --page-gutter:32px; --paper:#fff; --ink:#182230; --muted:#475467; --blue:#4146d7; --line:#dce2ec; background:var(--paper); color:var(--ink); min-height:100vh; font-size:1rem; line-height:1.6; }
+.site { --layout-width:1120px; --page-gutter:32px; --paper:#fff; --ink:#182230; --muted:#475467; --blue:#4146d7; --line:#dce2ec; background:var(--paper); color:var(--ink); min-height:100vh; display:flex; flex-direction:column; font-size:1rem; line-height:1.6; }
 .site *, .site *::before, .site *::after { box-sizing:border-box; }
 .site a:focus-visible, .site button:focus-visible, .site summary:focus-visible, .site select:focus-visible, .site input:focus-visible { outline:3px solid #8188ee; outline-offset:4px; }
 .skipLink { position:absolute; top:8px; left:24px; transform:translateY(-200%); background:var(--ink); color:#fff; padding:12px 18px; z-index:50; }
@@ -34,3 +34,6 @@
 .footerBottom a:hover { color:var(--blue); }
 @media(max-width:1000px) { .navigation { gap:15px; font-size:.8125rem; } .navigation .signIn { margin-left:0; } }
 @media(max-width:760px) { .site { --page-gutter:24px; } .header { padding:17px var(--page-gutter); flex-wrap:wrap; gap:0; } .wordmark { font-size:1.25rem; } .wordmark img { width:25px; height:25px; } .menuToggle { display:block; min-height:42px; padding:6px 0 6px 12px; font-size:.875rem; font-weight:600; color:var(--ink); } .navigation { display:none; width:100%; padding-top:12px; flex-direction:column; align-items:stretch; gap:0; font-size:1rem; } .navigationOpen { display:flex; } .navigation a { padding:12px 0; border-top:1px solid var(--line); } .page { padding-bottom:32px; } .pageIntro { padding:24px 0 28px; } .pageIntro h1 { font-size:2.125rem; } .pageDescription { font-size:1rem; margin-top:15px; } .footerTop { flex-wrap:wrap; gap:18px; padding:22px 0; } .footerTop p { order:3; width:100%; } .footerTop > a:last-child { margin-left:auto; } .footerBottom { flex-direction:column-reverse; align-items:flex-start; gap:20px; } .footerBottom nav { gap:20px; } }
+
+.site > main { flex:1; width:100%; min-width:0; }
+.header, .footer { width:100%; }
