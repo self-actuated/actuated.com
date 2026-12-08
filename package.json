@@ -29,7 +29,8 @@
     "build": "next build",
     "start": "next start",
     "predeploy": "npm run build",
-    "deploy": "gh-pages --dotfiles -d build"
+    "deploy": "gh-pages --dotfiles -d build",
+    "build:preview": "ACTUATED_PREVIEW=1 next build && cp preview/robots.txt build/robots.txt"
   },
   "eslintConfig": {
     "extends": [

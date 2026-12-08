@@ -2,7 +2,7 @@ import { Html, Head, Main, NextScript } from 'next/document';
 
 export default function Document() {
   return (
-    <Html>
+    <Html lang="en-GB">
       <Head>
         <meta charSet="utf-8" />
         <link rel="icon" type="image/png" href="/images/actuated.png" />
@@ -20,7 +20,8 @@ export default function Document() {
         user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/ */}
         <link rel="manifest" href="/manifest.json" />
 
-        {/* Google tag (gtag.js) */}
+        {process.env.ACTUATED_PREVIEW !== '1' && <>
+          {/* Google tag (gtag.js) */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-M5YNDNX7VT"></script>
         <script dangerouslySetInnerHTML={{
           __html: `
@@ -31,6 +32,7 @@ export default function Document() {
           gtag('config', 'G-M5YNDNX7VT');
           `,
         }} />
+        </>}
 
         <link rel="apple-touch-icon" href="/images/actuated.png" />
       </Head>
