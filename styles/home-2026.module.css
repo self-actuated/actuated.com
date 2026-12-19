@@ -65,3 +65,9 @@
 .proofAttribution { color:var(--muted); font-size:.8125rem; line-height:1.7; }
 @media(max-width:1000px) { .proof { gap:26px; } }
 @media(max-width:760px) { .proof { grid-template-columns:1fr; gap:20px; } .proofSummary { gap:15px 25px; } .proofSummary img { width:168px; } }
+
+.slicerCallout { display:flex; align-items:center; justify-content:space-between; gap:26px; padding-top:24px; margin-top:30px; border-top:1px solid var(--line); }
+.slicerCallout h2 { font-size:1.375rem; }
+.slicerCallout p { margin-top:10px; color:var(--muted); font-size:1rem; line-height:1.7; max-width:75ch; }
+.slicerCallout > a { flex:none; }
+@media(max-width:760px) { .slicerCallout { align-items:flex-start; flex-direction:column; gap:12px; } }
