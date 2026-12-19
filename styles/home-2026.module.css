@@ -8,6 +8,8 @@
 .heroDescription { font-size:1.0625rem; line-height:1.7; color:var(--muted); margin-top:22px !important; max-width:49ch; }
 .actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:25px; }
 .heroTerms { margin-top:19px !important; font-size:.8125rem; line-height:1.7; color:var(--muted); }
+.heroTerms strong { display:block; color:var(--ink); font-size:1rem; font-weight:600; }
+.heroTerms span { display:block; margin-top:4px; }
 .agentSetup { padding:29px 0; border-top:1px solid var(--line); align-items:center; scroll-margin-top:20px; }
 .agentSetup p, .workflowSection p, .responsibilities p { color:var(--muted); font-size:1rem; line-height:1.7; margin-top:13px; }
 .agentSetup .compatibility, .workflowSection .compatibility { font-size:.875rem; margin-top:12px; }

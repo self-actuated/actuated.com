@@ -309,7 +309,7 @@ function PricingSummary({ summary }) {
                   Prometheus metrics for servers and jobs
                 </li>
                 <li className="text-sm text-gray-600">
-                  Community support, best-effort via email
+                  Self-service plans: best-effort support via email.
                 </li>
               </>
             )}
