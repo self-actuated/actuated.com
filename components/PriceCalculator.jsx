@@ -447,7 +447,7 @@ function PlanCard({ plans, selectedPlan, onSelectPlan, summary }) {
   const heading = selectedPlan.isEnterprise ? "Custom plan" : "Self-service for GitHub.com";
   const tagline = selectedPlan.isEnterprise
     ? "Larger fleets and tailored support."
-    : "Self-service for 1–10 servers: $150 for the first, $125 for each additional.";
+    : "Flat rate per server: $150 for the first, $125 for each additional.";
   return (
     <Card>
       <div className={styles.planGrid}>

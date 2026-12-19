@@ -6,7 +6,6 @@ import styles from '../styles/site.module.css'
 const links = [
   { name: 'GitHub', href: '/' },
   { name: 'GitLab', href: '/gitlab' },
-  { name: 'Agent tools', href: '/#agent-tools' },
   { name: 'Blog', href: '/blog' },
   { name: 'Pricing', href: '/pricing' },
 ]
