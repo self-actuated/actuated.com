@@ -99,6 +99,10 @@
 .cacheResult dd > strong { flex:none; font-size:.875rem; font-weight:600; }
 .beforeBar { width:70%; background:#abb8cb; }
 .afterBar { width:7%; background:var(--blue); }
-.cacheResult > a { display:block; margin-top:25px; font-size:.875rem; line-height:1.6; color:var(--blue); text-decoration:underline; text-underline-offset:4px; }
+.rightSizing { margin-top:24px; padding-top:17px; border-top:1px solid var(--line); }
+.rightSizing h3 { margin:0; font-size:1rem; font-weight:600; line-height:1.5; }
+.rightSizing p { margin-top:7px; color:var(--muted); font-size:1rem; line-height:1.7; }
+.rightSizing > div { display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:10px; }
+.rightSizing a { color:var(--blue); font-size:.875rem; line-height:1.6; text-decoration:underline; text-underline-offset:4px; }
 @media(max-width:1000px) { .benefits { gap:22px; } .managed { gap:28px; padding:26px; } .managedWork { padding-left:24px; } .engineering { gap:30px; } }
 @media(max-width:760px) { .benefits { grid-template-columns:1fr; gap:20px; padding:24px 0; } .benefits h2 { font-size:1.125rem; } .benefits p { margin-top:6px; font-size:1rem; } .managed { grid-template-columns:1fr; gap:23px; padding:23px; margin-bottom:26px; } .managed h2 { font-size:1.625rem; } .managedWork { border-left:0; border-top:1px solid #556478; padding:20px 0 0; } .engineering { grid-template-columns:1fr; gap:29px; padding:27px 0; } .cacheResult figcaption { margin-bottom:16px; } }
