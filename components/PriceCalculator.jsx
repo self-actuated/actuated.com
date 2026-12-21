@@ -140,8 +140,18 @@ function Input({
 
 const FIRST_SERVER_PRICE = 150;
 const ADDITIONAL_SERVER_PRICE = 125;
-const CHECKOUT_URL =
-  "https://subscribe.openfaas.com/checkout/buy/126e705d-7956-430d-a865-78f4696ac715";
+const CHECKOUT_LINKS = {
+  1: "https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_nnH4AfppfcjP5QvlMGB4Gbk8VRm4m5xGmVa1644QyQd/redirect",
+  2: "https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_xfgYuFCgb4o4XGfjbwFx8ukzfUJT2XhL9LpDS1MDyHW/redirect",
+  3: "https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_8UTqVf2eboLVxh359NjvjTTI5TVrZaVJx90g03RPsZ2/redirect",
+  4: "https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_oTfTjA72twYqa23XGBBviUzXmge76DnUoRGJ70x7WYd/redirect",
+  5: "https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_MS5ohyMrLFi1Cr0KRW3OFtrqR3ucGF742lazI035rpc/redirect",
+  6: "https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_KDvw2q1nWAPkG3yJSuKkxFH1KEe654GLiNhmV0921Wh/redirect",
+  7: "https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_aT0aJCU9UZC74ttdWKJ6PSECjoDJu4u7uVVtK15Zcoa/redirect",
+  8: "https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_FrpjbqTwiQviioqs7lDv1OlAKasTaabnTqFYw3OE0rb/redirect",
+  9: "https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_4eGrhrpPBe9QDtyLFJWKDdR9SFd3YHGqYMijp25Lxko/redirect",
+  10: "https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_kvgvjBIaiZT4v65IC8U9ytsOMzUevBhKW3If10Zslp3/redirect",
+};
 
 function calcPrice(servers) {
   return FIRST_SERVER_PRICE + (servers - 1) * ADDITIONAL_SERVER_PRICE;
@@ -367,7 +377,7 @@ function PricingSummary({ summary }) {
           <div className={styles.summaryActions}>
             {!summary.plan.isEnterprise && (
               <a
-                href={`${CHECKOUT_URL}?quantity=${summary.plan.servers}`}
+                href={CHECKOUT_LINKS[summary.plan.servers]}
                 className="inline rounded-md bg-indigo-600 px-6 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
               >
                 Checkout
