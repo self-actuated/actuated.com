@@ -1,7 +1,7 @@
 .home { max-width:var(--layout-width); margin:auto; padding:0 var(--page-gutter) 40px; }
 .home h1, .home h2, .home p { margin:0; }
 .home h2 { font-size:1.625rem; line-height:1.3; letter-spacing:-.025em; font-weight:600; }
-.hero, .agentSetup, .workflowSection, .responsibilities, .faqSection { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:40px; }
+.hero, .agentSetup, .workflowSection, .faqSection { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:40px; }
 .hero { padding:35px 0 38px; align-items:center; border-top:1px solid var(--line); }
 .heroCopy > p:first-child { margin-bottom:12px; }
 .hero h1 { font-size:clamp(2.125rem,4vw,3.125rem); line-height:1.14; letter-spacing:-.035em; font-weight:650; max-width:520px; }
@@ -11,7 +11,7 @@
 .heroTerms strong { display:block; color:var(--ink); font-size:1rem; font-weight:600; }
 .heroTerms span { display:block; margin-top:4px; }
 .agentSetup { padding:29px 0; border-top:1px solid var(--line); align-items:center; scroll-margin-top:20px; }
-.agentSetup p, .workflowSection p, .responsibilities p { color:var(--muted); font-size:1rem; line-height:1.7; margin-top:13px; }
+.agentSetup p, .workflowSection p { color:var(--muted); font-size:1rem; line-height:1.7; margin-top:13px; }
 .agentSetup .compatibility, .workflowSection .compatibility { font-size:.875rem; margin-top:12px; }
 .links { display:flex; flex-wrap:wrap; gap:22px; margin-top:12px; }
 .links a { color:var(--blue); font-size:.875rem; font-weight:600; text-decoration:underline; text-underline-offset:4px; min-height:36px; display:inline-flex; align-items:center; }
@@ -35,11 +35,6 @@
 .diffBlock code > span { display:block; padding:0 14px; white-space:pre; }
 .removed { color:#963e3a; background:#fff0ee; }
 .added { color:#27653d; background:#eaf6ed; }
-.responsibilities { padding:27px 0; border-top:1px solid var(--line); }
-.responsibilities dl { margin:0; }
-.responsibilities dl > div + div { margin-top:18px; }
-.responsibilities dt { font-size:.875rem; font-weight:600; }
-.responsibilities dd { margin:6px 0 0; color:var(--muted); font-size:1rem; line-height:1.7; }
 .pricingStrip { display:flex; align-items:center; justify-content:space-between; gap:26px; padding:23px; margin-top:3px; border:1px solid var(--line); border-radius:8px; background:#f7f9fd; }
 .pricingStrip h2 { font-size:1.375rem; }
 .pricingStrip p { margin-top:10px; color:var(--ink); font-size:1rem; line-height:1.7; }
@@ -52,8 +47,8 @@
 .questions details:first-child { border-top:1px solid var(--line); }
 .questions summary { cursor:pointer; font-size:1rem; font-weight:550; padding:16px 22px 16px 0; }
 .questions details p { padding-bottom:18px; font-size:1rem; color:var(--muted); line-height:1.75; }
-@media(max-width:1000px) { .hero, .agentSetup, .workflowSection, .responsibilities, .faqSection { gap:26px; } .hero h1 { font-size:2.5rem; } .diffBlock pre { font-size:.8125rem; } }
-@media(max-width:760px) { .home { padding-bottom:30px; } .hero, .agentSetup, .workflowSection, .responsibilities, .faqSection { grid-template-columns:1fr; gap:24px; } .hero { padding:26px 0 30px; } .hero h1 { font-size:2.375rem; } .heroDescription { font-size:1rem; margin-top:18px !important; } .actions { margin-top:21px; } .agentSetup, .workflowSection, .responsibilities { padding:26px 0; } .install { padding:17px; } .install code { font-size:.8125rem; } .workflowSection > div:first-child { max-width:none; } .diffHeader { padding:10px 13px; } .diffBlock pre { font-size:.8125rem; } .diffBlock code > span { padding-inline:11px; } .pricingStrip { padding:20px; flex-direction:column; align-items:flex-start; gap:17px; } .faqSection { padding-top:27px; } }
+@media(max-width:1000px) { .hero, .agentSetup, .workflowSection, .faqSection { gap:26px; } .hero h1 { font-size:2.5rem; } .diffBlock pre { font-size:.8125rem; } }
+@media(max-width:760px) { .home { padding-bottom:30px; } .hero, .agentSetup, .workflowSection, .faqSection { grid-template-columns:1fr; gap:24px; } .hero { padding:26px 0 30px; } .hero h1 { font-size:2.375rem; } .heroDescription { font-size:1rem; margin-top:18px !important; } .actions { margin-top:21px; } .agentSetup, .workflowSection { padding:26px 0; } .install { padding:17px; } .install code { font-size:.8125rem; } .workflowSection > div:first-child { max-width:none; } .diffHeader { padding:10px 13px; } .diffBlock pre { font-size:.8125rem; } .diffBlock code > span { padding-inline:11px; } .pricingStrip { padding:20px; flex-direction:column; align-items:flex-start; gap:17px; } .faqSection { padding-top:27px; } }
 
 @media(max-width:760px) { .diffHeader > div { width:100%; justify-content:space-between; gap:12px; } }
 
@@ -73,3 +68,37 @@
 .slicerCallout p { margin-top:10px; color:var(--muted); font-size:1rem; line-height:1.7; max-width:75ch; }
 .slicerCallout > a { flex:none; }
 @media(max-width:760px) { .slicerCallout { align-items:flex-start; flex-direction:column; gap:12px; } }
+
+.benefits { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; padding:27px 0 30px; border-top:1px solid var(--line); }
+.benefits h2 { font-size:1.125rem; line-height:1.4; letter-spacing:-.015em; }
+.benefits p { margin-top:10px; color:var(--muted); font-size:1rem; line-height:1.7; }
+.managed { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:45px; align-items:center; padding:29px 32px; margin-bottom:30px; background:#182638; color:#fff; border-radius:8px; }
+.managed h2 { max-width:420px; font-size:1.75rem; line-height:1.25; }
+.managed p { margin-top:15px; color:#e0e7f0; font-size:1rem; line-height:1.7; max-width:54ch; }
+.managedWork { border-left:1px solid #556478; padding-left:30px; }
+.managedWork h3 { margin:0 0 12px; color:#c2caff; font-size:.875rem; line-height:1.5; font-weight:600; }
+.managedWork ul { list-style:none; padding:0; margin:0; }
+.managedWork li { position:relative; padding-left:22px; font-size:1rem; line-height:1.55; }
+.managedWork li + li { margin-top:13px; }
+.managedWork li::before { content:'✓'; position:absolute; left:0; color:#a5dfc1; }
+.engineering { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:56px; align-items:center; padding:32px 0; border-top:1px solid var(--line); }
+.engineeringCopy h2 { max-width:470px; }
+.engineeringCopy > p { margin-top:14px; color:var(--muted); font-size:1rem; line-height:1.75; max-width:55ch; }
+.engineeringCopy > a { margin-top:8px; }
+.teamNote { display:flex; align-items:center; gap:12px; margin-top:19px; }
+.teamNote img { width:40px; height:40px; border-radius:50%; }
+.teamNote strong { display:block; color:var(--ink); font-size:.875rem; font-weight:600; }
+.teamNote a { display:inline-block; margin-top:3px; color:var(--blue); font-size:.875rem; text-decoration:underline; text-underline-offset:3px; }
+.cacheResult { min-width:0; margin:0; }
+.cacheResult figcaption { font-size:.875rem; color:var(--muted); margin-bottom:20px; }
+.cacheResult dl { margin:0; }
+.cacheResult dl > div + div { margin-top:21px; }
+.cacheResult dt { font-size:.875rem; margin-bottom:8px; }
+.cacheResult dd { display:flex; align-items:center; gap:12px; margin:0; }
+.cacheResult dd > span { display:block; height:21px; border-radius:2px; }
+.cacheResult dd > strong { flex:none; font-size:.875rem; font-weight:600; }
+.beforeBar { width:70%; background:#abb8cb; }
+.afterBar { width:7%; background:var(--blue); }
+.cacheResult > a { display:block; margin-top:25px; font-size:.875rem; line-height:1.6; color:var(--blue); text-decoration:underline; text-underline-offset:4px; }
+@media(max-width:1000px) { .benefits { gap:22px; } .managed { gap:28px; padding:26px; } .managedWork { padding-left:24px; } .engineering { gap:30px; } }
+@media(max-width:760px) { .benefits { grid-template-columns:1fr; gap:20px; padding:24px 0; } .benefits h2 { font-size:1.125rem; } .benefits p { margin-top:6px; font-size:1rem; } .managed { grid-template-columns:1fr; gap:23px; padding:23px; margin-bottom:26px; } .managed h2 { font-size:1.625rem; } .managedWork { border-left:0; border-top:1px solid #556478; padding:20px 0 0; } .engineering { grid-template-columns:1fr; gap:29px; padding:27px 0; } .cacheResult figcaption { margin-bottom:16px; } }
