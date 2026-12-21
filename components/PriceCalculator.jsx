@@ -141,7 +141,7 @@ function Input({
 const FIRST_SERVER_PRICE = 150;
 const ADDITIONAL_SERVER_PRICE = 125;
 const CHECKOUT_URL =
-  "https://subscribe.openfaas.com/checkout/buy/126e705d-7956-430d-a865-78f4696ac715";
+  "https://buy.polar.sh/polar_cl_XYUkjcx2wEdu0r3CN705vWxmuaVMxrn4CqD1u0rsU8a";
 
 function calcPrice(servers) {
   return FIRST_SERVER_PRICE + (servers - 1) * ADDITIONAL_SERVER_PRICE;
@@ -367,7 +367,7 @@ function PricingSummary({ summary }) {
           <div className={styles.summaryActions}>
             {!summary.plan.isEnterprise && (
               <a
-                href={`${CHECKOUT_URL}?quantity=${summary.plan.servers}`}
+                href={CHECKOUT_URL}
                 className="inline rounded-md bg-indigo-600 px-6 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
               >
                 Checkout
