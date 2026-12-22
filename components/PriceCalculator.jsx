@@ -141,7 +141,7 @@ function Input({
 const FIRST_SERVER_PRICE = 150;
 const ADDITIONAL_SERVER_PRICE = 150;
 const CHECKOUT_URL =
-  "https://buy.polar.sh/polar_cl_XYUkjcx2wEdu0r3CN705vWxmuaVMxrn4CqD1u0rsU8a";
+  "https://buy.polar.sh/polar_cl_U1y5LRnxHl7U2l7PCGtfCcLNMUEknPiMn84xS0PWcb5";
 
 function calcPrice(servers) {
   return FIRST_SERVER_PRICE + (servers - 1) * ADDITIONAL_SERVER_PRICE;
