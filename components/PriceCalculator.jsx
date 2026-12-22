@@ -139,7 +139,7 @@ function Input({
 }
 
 const FIRST_SERVER_PRICE = 150;
-const ADDITIONAL_SERVER_PRICE = 125;
+const ADDITIONAL_SERVER_PRICE = 150;
 const CHECKOUT_URL =
   "https://buy.polar.sh/polar_cl_XYUkjcx2wEdu0r3CN705vWxmuaVMxrn4CqD1u0rsU8a";
 
@@ -447,7 +447,7 @@ function PlanCard({ plans, selectedPlan, onSelectPlan, summary }) {
   const heading = selectedPlan.isEnterprise ? "Custom plan" : "Self-service for GitHub.com";
   const tagline = selectedPlan.isEnterprise
     ? "Larger fleets and tailored support."
-    : "Flat rate per server: $150 for the first, $125 for each additional.";
+    : "Flat rate per server: $150 each.";
   return (
     <Card>
       <div className={styles.planGrid}>
