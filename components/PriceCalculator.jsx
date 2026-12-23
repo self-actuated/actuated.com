@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { CheckIcon } from "@heroicons/react/20/solid";
+import { UserIcon, UserGroupIcon, BuildingOffice2Icon } from "@heroicons/react/24/outline";
+import site from "../styles/site.module.css";
 import styles from "../styles/pricing.module.css";
 
 function Card({ children, borderStyle = "default" }) {
@@ -138,137 +140,111 @@ function Input({
   );
 }
 
-const FIRST_SERVER_PRICE = 150;
-const ADDITIONAL_SERVER_PRICE = 150;
-const CHECKOUT_URL =
+const PERSONAL = {
+  name: "Personal",
+  servers: 1,
+  price: 25,
+  checkout: "https://buy.polar.sh/polar_cl_VYdbJBPbnBP2phj29IJrSw6BiK1nMxZrfYHvO2fBwfr",
+};
+const TEAM_RATE = 150;
+const MAX_TEAM_SERVERS = 10;
+const TEAM_CHECKOUT =
   "https://buy.polar.sh/polar_cl_U1y5LRnxHl7U2l7PCGtfCcLNMUEknPiMn84xS0PWcb5";
 
-function calcPrice(servers) {
-  return FIRST_SERVER_PRICE + (servers - 1) * ADDITIONAL_SERVER_PRICE;
-}
+const ENTERPRISE_CONTACT = "https://forms.gle/8XmpTTWXbZwWkfqT6";
 
-const plans = [
-  ...Array.from({ length: 10 }, (_, i) => {
-    const servers = i + 1;
-    return {
-      name: `${servers} server${servers > 1 ? "s" : ""}`,
-      servers,
-      sliderLabel: String(servers),
-      price: calcPrice(servers),
-    };
-  }),
+const unlimitedUsage = "Unlimited build minutes and concurrency*";
+const sshDebugging = "SSH debugging for Linux jobs";
+
+const offers = [
   {
-    name: "Custom",
-    description: "Larger fleets or bespoke requirements",
-    servers: "Custom",
-    sliderLabel: "Custom",
-    price: 0,
-    isEnterprise: true,
-    enterpriseFeatures: [
+    ...PERSONAL,
+    billing: "USD / month",
+    icon: UserIcon,
+    description: "Run CI for your own projects on a personal GitHub account.",
+    action: "Get started with Personal",
+    benefits: [
+      "1 server",
+      "Personal GitHub account",
+      unlimitedUsage,
+      "Usage reports for your repositories",
+    ],
+  },
+  {
+    name: "Teams",
+    icon: UserGroupIcon,
+    description: "Share CI capacity across repositories in your GitHub organisation.",
+    price: TEAM_RATE,
+    billing: "USD per server / month",
+    checkout: TEAM_CHECKOUT,
+    action: "Get started with Teams",
+    benefits: [
+      `Up to ${MAX_TEAM_SERVERS} servers`,
+      "Shared runners for your GitHub organisation",
+      unlimitedUsage,
+      "Usage reports by repository and team member",
+      "Prometheus metrics for servers and jobs",
+      sshDebugging,
+      "Best-effort support via email",
+    ],
+  },
+  {
+    name: "Enterprise",
+    billing: "Billed annually",
+    icon: BuildingOffice2Icon,
+    description: "Manage larger fleets across multiple GitHub organisations.",
+    checkout: ENTERPRISE_CONTACT,
+    optional: "Dedicated Actuated control-plane",
+    action: "Talk to us",
+    benefits: [
       "Unlimited servers across multiple GitHub organisations",
-      "Gain visibility and control over all CI/CD jobs",
+      unlimitedUsage,
+      "Usage reports across GitHub organisations",
       "Egress filtering for HTTPS and DNS",
       "Private peering for agents",
       "Fine-grained access to the GitHub API",
       "Support via email & Slack",
     ],
-    enterpriseOptional: [
-      "Dedicated Actuated control-plane",
-    ],
   },
 ];
 
-function Slider({ value, onChange, steps, labels }) {
-  const max = steps.length - 1;
+function Offers({ selected, onSelect }) {
   return (
-    <div className="w-full">
-      <div className={styles.desktopSlider}>
-        <input
-          type="range"
-          aria-label="Number of enrolled servers"
-          aria-valuetext={steps[value].name}
-          min="0"
-          max={max}
-          value={value}
-          onChange={(e) => onChange(steps[parseInt(e.target.value)])}
-          className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:ring-1 [&::-webkit-slider-thumb]:ring-gray-200 [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:ring-1 [&::-moz-range-thumb]:ring-gray-200"
-          style={{
-            background: `linear-gradient(to right, #4f46e5 0%, #4f46e5 ${
-              (value / max) * 100
-            }%, #e5e7eb ${(value / max) * 100}%, #e5e7eb 100%)`,
-          }}
-        />
-        <div className="relative h-5 mt-2">
-          {labels.map((label, index) => (
-            <button
-              key={index}
-              onClick={() => onChange(steps[index])}
-              className="absolute -translate-x-1/2 text-xs text-gray-500 hover:text-gray-900 cursor-pointer whitespace-nowrap"
-              style={{ left: `${(index / max) * 100}%` }}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
-      <select className={styles.mobileSelect} aria-label="Choose a server count" value={value} onChange={(event) => onChange(steps[Number(event.target.value)])}>{steps.map((plan, index) => <option key={plan.name} value={index}>{plan.name}</option>)}</select>
-    </div>
-  );
-}
-
-function PlanSelection({ plans, onSelect }) {
-  const [selectedIndex, setSelectedIndex] = useState(0);
-
-  const handleChange = (plan) => {
-    const index = plans.findIndex((p) => p.name === plan.name);
-    setSelectedIndex(index);
-    onSelect && onSelect(plan);
-  };
-
-  return (
-    <div>
-      <p className="text-sm/6 font-semibold text-gray-900">How many servers?</p>
-      <div className="mt-3">
-        <Slider
-          value={selectedIndex}
-          onChange={handleChange}
-          steps={plans}
-          labels={plans.map((plan) => plan.sliderLabel)}
-        />
-      </div>
-    </div>
-  );
-}
-
-const globalPerks = [
-  "Unlimited build minutes",
-  "Unlimited RAM/CPUs",
-  "Unlimited concurrency",
-];
-
-function TrulyUnlimited() {
-  return (
-    <div>
-      <p className="text-sm/6 font-semibold text-gray-900">Included usage</p>
-      <ul className="mt-2 space-y-1">
-        {globalPerks.map((perk) => (
-          <li
-            key={perk}
-            className="flex items-center gap-x-2 text-sm text-gray-600"
-          >
-            <CheckIcon
-              className="h-4 w-4 flex-none text-indigo-400"
-              aria-hidden="true"
-            />
-            <span>
-              {perk}<sup className="text-[0.65em] leading-none">*</sup>
-            </span>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-2 text-xs italic text-gray-500">
-        * Unlimited within the capacity of your enrolled servers.
-      </p>
+    <div className={styles.offers} role="radiogroup" aria-label="Choose a plan">
+      {offers.map(({ name, icon: Icon, description, price, billing, checkout, action, benefits, optional }) => (
+        <section key={name} className={styles.offer} aria-label={name}>
+          <h2>
+            <label>
+              <Icon aria-hidden="true" />{name}
+              <input type="radio" name="plan" value={name} checked={selected === name}
+                onChange={() => onSelect(name)} />
+            </label>
+          </h2>
+          <p>{description}</p>
+          <div className={styles.rate}>
+            <strong>{price ? `$${price}` : "Custom pricing"}</strong>
+            <span>{billing}</span>
+          </div>
+          <a className={name === selected ? site.button : site.secondaryButton} href={checkout}>
+            {action}
+          </a>
+          <div className={styles.benefits}>
+            <ul>
+              {benefits.map(benefit => (
+                <li key={benefit}><CheckIcon aria-hidden="true" />{benefit}</li>
+              ))}
+            </ul>
+            {optional && (
+              <>
+                <h3 className="mt-4 mb-1 text-sm font-semibold">Additional options</h3>
+                <ul>
+                  <li><CheckIcon aria-hidden="true" />{optional}</li>
+                </ul>
+              </>
+            )}
+          </div>
+        </section>
+      ))}
     </div>
   );
 }
@@ -279,115 +255,6 @@ function ActuatedLogo() {
 
 function GitHubLogo() {
   return <img src="/images/github-mark.png" alt="GitHub Logo" />;
-}
-
-function PricingSummary({ summary }) {
-  return (
-    <div className={`${styles.summary} py-6 px-6`}>
-      <div className="max-w-xs">
-        <p className="text-base font-semibold text-indigo-600">
-          {summary.plan.isEnterprise ? "Actuated Custom" : "Actuated + GitHub.com"}
-        </p>
-        <div className="mt-4">
-          <ul className="list-disc pl-5 space-y-2">
-            {summary.plan.description && (
-              <li className="text-sm text-gray-600">
-                {summary.plan.description}
-              </li>
-            )}
-            {!summary.plan.isEnterprise && (
-              <>
-                <li className="text-sm text-gray-600">
-                  {summary.plan.servers}x Server
-                  {summary.plan.servers > 1 ? "s" : ""}
-                </li>
-                <li className="text-sm text-gray-600">
-                  Reports across organisations, repositories, and users
-                </li>
-                <li className="text-sm text-gray-600">SSH debugging for Linux jobs</li>
-                <li className="text-sm text-gray-600">
-                  Prometheus metrics for servers and jobs
-                </li>
-                <li className="text-sm text-gray-600">
-                  Self-service plans: best-effort support via email.
-                </li>
-              </>
-            )}
-            {summary.plan.isEnterprise && summary.plan.enterpriseFeatures && (
-              <>
-                {summary.plan.enterpriseFeatures.map((feature, index) => (
-                  <li key={index} className="text-sm text-gray-600 font-medium">
-                    {feature}
-                  </li>
-                ))}
-              </>
-            )}
-          </ul>
-            
-          {summary.plan.isEnterprise && summary.plan.enterpriseOptional && (
-            <>
-            <p className="text-sm text-gray-600 mt-4 mb-2">Additional options</p>
-
-            <ul className="list-disc pl-5 space-y-2">
-              {summary.plan.enterpriseOptional.map((feature, index) => (
-                <li key={index} className="text-sm text-gray-600 font-medium">
-                  {feature}
-                </li>
-              ))}
-              </ul>
-            </>
-          )}
-
-        </div>
-        <div className="mt-3 border-t border-gray-200 pt-3">
-          <p className="text-sm font-medium text-gray-900">Total</p>
-          {summary.plan.isEnterprise ? (
-            <div className="mt-2">
-              <p className="text-2xl font-bold tracking-tight text-gray-900">
-                Custom pricing
-              </p>
-              <p className="text-sm text-gray-600">Paid annually</p>
-            </div>
-          ) : (
-            <>
-              <p className="mt-2 flex items-baseline gap-x-2">
-                <span className="text-3xl font-bold tracking-tight text-gray-900">
-                  ${summary.price}
-                </span>
-                <span className="text-sm font-semibold leading-6 tracking-wide text-gray-600">
-                  USD
-                </span>
-                <span className="text-sm font-semibold leading-6 tracking-wide text-gray-600">
-                  {" "}
-                  / month
-                </span>
-              </p>
-            </>
-          )}
-          <div className={styles.summaryActions}>
-            {!summary.plan.isEnterprise && (
-              <a
-                href={CHECKOUT_URL}
-                className="inline rounded-md bg-indigo-600 px-6 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-              >
-                Checkout
-              </a>
-            )}
-            <a
-              href="https://forms.gle/8XmpTTWXbZwWkfqT6"
-              className={
-                summary.plan.isEnterprise
-                  ? "inline rounded-md bg-indigo-600 px-6 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-                  : "inline-block text-center rounded-md border border-transparent bg-white px-4 py-2 text-sm font-medium text-indigo-700 shadow-sm hover:bg-indigo-50 sm:px-8"
-              }
-            >
-              Talk to us
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
 }
 
 const githuActionPrices = [
@@ -441,34 +308,6 @@ function calculateRunnerPricing(minutesTotal, actuatedPlanPrice) {
       },
     };
   });
-}
-
-function PlanCard({ plans, selectedPlan, onSelectPlan, summary }) {
-  const heading = selectedPlan.isEnterprise ? "Custom plan" : "Self-service for GitHub.com";
-  const tagline = selectedPlan.isEnterprise
-    ? "Larger fleets and tailored support."
-    : "Flat rate per server: $150 each.";
-  return (
-    <Card>
-      <div className={styles.planGrid}>
-        <div className="lg:max-w-xl">
-          <h2 className="text-xl font-semibold tracking-tight text-gray-900">
-            {heading}
-          </h2>
-          <p className="mt-1 text-base leading-7 text-gray-600">{tagline}</p>
-          <div className="mt-4">
-            <TrulyUnlimited />
-          </div>
-          <div className="mt-4">
-            <PlanSelection plans={plans} onSelect={onSelectPlan} />
-          </div>
-        </div>
-        <div className="mt-2 lg:mt-0 lg:w-full lg:max-w-md lg:flex-shrink-0 flex-1">
-          <PricingSummary summary={summary} />
-        </div>
-      </div>
-    </Card>
-  );
 }
 
 function PricingCard({ title, prices, logo, borderStyle = "default" }) {
@@ -592,7 +431,12 @@ const DEFAULT_JOBS = 3000;
 const DEFAULT_AVG_MINUTES = 10;
 
 function PriceCalculator() {
-  const [selectedPlan, setSelectedPlan] = useState(plans[0]);
+  const [plan, setPlan] = useState("Teams");
+  const [teamServers, setTeamServers] = useState(1);
+  const personal = plan === PERSONAL.name;
+  const enterprise = plan === "Enterprise";
+  const servers = personal ? PERSONAL.servers : teamServers;
+  const price = enterprise ? null : personal ? PERSONAL.price : TEAM_RATE * teamServers;
   const [jobs, setJobs] = useState(DEFAULT_JOBS);
   const [minutes, setMinutes] = useState(DEFAULT_AVG_MINUTES);
   const [minutesTotal, setMinutesTotal] = useState(
@@ -605,46 +449,68 @@ function PriceCalculator() {
     }
   }, [jobs, minutes]);
 
-  let costPerMinute = 0;
-  if (minutesTotal && minutesTotal != 0 && !selectedPlan.isEnterprise) {
-    costPerMinute = (selectedPlan.price / minutesTotal).toFixed(3);
-  }
-
-  const summary = {
-    servers: selectedPlan.servers,
-    plan: selectedPlan,
-    jobs,
-    minutes,
-    costPerMinute,
-    price: selectedPlan.price,
-  };
-
-  const runnerPricing =
-    minutesTotal && minutesTotal != 0 && !selectedPlan.isEnterprise
-      ? calculateRunnerPricing(minutesTotal, selectedPlan.price)
-      : null;
+  const runnerPricing = !enterprise && minutesTotal > 0
+    ? calculateRunnerPricing(minutesTotal, price)
+    : null;
 
   return (
-    <div>
-      <PlanCard
-        plans={plans}
-        selectedPlan={selectedPlan}
-        onSelectPlan={setSelectedPlan}
-        summary={summary}
-      />
-      {!selectedPlan.isEnterprise && (
-        <details className={styles.comparisonDisclosure}><summary>Compare with GitHub-hosted runners</summary><ComparisonSection
-          servers={selectedPlan.servers}
-          jobs={jobs}
-          setJobs={setJobs}
-          minutes={minutes}
-          setMinutes={setMinutes}
-          minutesTotal={minutesTotal}
-          setMinutesTotal={setMinutesTotal}
-          runnerPricing={runnerPricing}
-        /></details>
-      )}
-    </div>
+    <>
+      <Offers selected={plan} onSelect={setPlan} />
+      <p className={styles.capacity}>* Unlimited within the capacity of your enrolled servers.</p>
+      <details className={styles.comparisonDisclosure}>
+        <summary aria-live="polite">
+          {enterprise ? "Enterprise pricing" : `Compare ${plan} with GitHub-hosted runners · $${price} USD/month`}
+        </summary>
+        {enterprise ? (
+          <p className={styles.enquiry}>
+            Enterprise pricing depends on your fleet and support needs.{" "}
+            <a href={ENTERPRISE_CONTACT}>Request a quote</a>
+          </p>
+        ) : (
+          <>
+            <div className={styles.estimate}>
+              {!personal && (
+                <div className={styles.serverSlider}>
+                  <label htmlFor="team-servers">How many servers?</label>
+                  <input
+                    id="team-servers"
+                    type="range"
+                    min={1}
+                    max={MAX_TEAM_SERVERS}
+                    value={teamServers}
+                    onChange={event => setTeamServers(event.target.valueAsNumber)}
+                  />
+                  <div className={styles.serverCounts}>
+                    {Array.from({ length: MAX_TEAM_SERVERS }, (_, i) => (
+                      <button
+                        key={i + 1}
+                        type="button"
+                        aria-label={i === 0 ? "1 server" : `${i + 1} servers`}
+                        aria-pressed={teamServers === i + 1}
+                        onClick={() => setTeamServers(i + 1)}
+                      >
+                        {i + 1}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+              <output>{servers} server{servers > 1 ? "s" : ""} · ${price} USD/month</output>
+            </div>
+            <ComparisonSection
+              servers={servers}
+              jobs={jobs}
+              setJobs={setJobs}
+              minutes={minutes}
+              setMinutes={setMinutes}
+              minutesTotal={minutesTotal}
+              setMinutesTotal={setMinutesTotal}
+              runnerPricing={runnerPricing}
+            />
+          </>
+        )}
+      </details>
+    </>
   );
 }
 
