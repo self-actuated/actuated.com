@@ -144,7 +144,7 @@ const PERSONAL = {
   name: "Personal",
   servers: 1,
   price: 25,
-  checkout: "https://buy.polar.sh/polar_cl_VYdbJBPbnBP2phj29IJrSw6BiK1nMxZrfYHvO2fBwfr",
+  // checkout: "https://buy.polar.sh/polar_cl_VYdbJBPbnBP2phj29IJrSw6BiK1nMxZrfYHvO2fBwfr",
 };
 const TEAM_RATE = 150;
 const MAX_TEAM_SERVERS = 10;
@@ -162,7 +162,7 @@ const offers = [
     billing: "USD / month",
     icon: UserIcon,
     description: "Run CI for your own projects on a personal GitHub account.",
-    action: "Get started with Personal",
+    action: "Coming soon",
     benefits: [
       "1 server",
       "Personal GitHub account",
@@ -225,9 +225,15 @@ function Offers({ selected, onSelect }) {
             <strong>{price ? `$${price}` : "Custom pricing"}</strong>
             <span>{billing}</span>
           </div>
-          <a className={name === selected ? site.button : site.secondaryButton} href={checkout}>
-            {action}
-          </a>
+          {checkout ? (
+            <a className={name === selected ? site.button : site.secondaryButton} href={checkout}>
+              {action}
+            </a>
+          ) : (
+            <button type="button" className={site.secondaryButton} disabled>
+              {action}
+            </button>
+          )}
           <div className={styles.benefits}>
             <ul>
               {benefits.map(benefit => (
