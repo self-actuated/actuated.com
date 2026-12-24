@@ -29,7 +29,6 @@
 .offer:has(input:checked) { border-color:var(--blue); background:#f6f7ff; }
 .offer:hover { border-color:var(--blue); }
 .offer:has(input:focus-visible) { outline:3px solid #8188ee; outline-offset:3px; }
-.offer h2 label::after { content:""; position:absolute; inset:0; border-radius:12px; }
 .offer a { position:relative; z-index:1; }
 .offer input { position:absolute; width:1px; height:1px; clip-path:inset(50%); }
 .offer h2 label { cursor:pointer; display:flex; align-items:center; gap:10px; font-size:1.375rem; font-weight:650; letter-spacing:-.03em; }
@@ -48,6 +47,7 @@
 .offer li { display:flex; gap:8px; font-size:.875rem; }
 .offer li + li { margin-top:6px; }
 .offer li svg { flex:none; width:17px; height:17px; margin-top:2px; color:var(--blue); }
+.offer .excluded svg { color:var(--muted); }
 .enquiry { padding-bottom:20px; }
 .enquiry a { color:var(--blue); text-decoration:underline; }
 .estimate { display:flex; align-items:center; flex-wrap:wrap; gap:12px 32px; margin:4px 0 24px; font-weight:600; }

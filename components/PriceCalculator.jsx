@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { CheckIcon } from "@heroicons/react/20/solid";
+import { CheckIcon, XMarkIcon } from "@heroicons/react/20/solid";
 import { UserIcon, UserGroupIcon, BuildingOffice2Icon } from "@heroicons/react/24/outline";
 import site from "../styles/site.module.css";
 import styles from "../styles/pricing.module.css";
@@ -147,7 +147,7 @@ const PERSONAL = {
   // checkout: "https://buy.polar.sh/polar_cl_VYdbJBPbnBP2phj29IJrSw6BiK1nMxZrfYHvO2fBwfr",
 };
 const TEAM_RATE = 150;
-const MAX_TEAM_SERVERS = 10;
+const MAX_TEAM_SERVERS = 15;
 const TEAM_CHECKOUT =
   "https://buy.polar.sh/polar_cl_U1y5LRnxHl7U2l7PCGtfCcLNMUEknPiMn84xS0PWcb5";
 
@@ -161,25 +161,46 @@ const offers = [
     ...PERSONAL,
     billing: "USD / month",
     icon: UserIcon,
-    description: "Run CI for your own projects on a personal GitHub account.",
+    description: "GitHub Actions for your Personal Repositories",
     action: "Coming soon",
+    excluded: ["Apple Silicon"],
+    optionalHeading: "Optional add-ons",
+    optional: [
+      "Docker registry cache",
+      "Local actions cache",
+    ],
     benefits: [
-      "1 server",
-      "Personal GitHub account",
+      "Personal and commercial use",
+      "Private and public repositories",
+      "1x Server (or mini PC, RPi, etc)",
+      "Arm64 or x86_64",
       unlimitedUsage,
+      "Custom RAM and vCPU sizes",
       "Usage reports for your repositories",
+      "Add another machine with a second subscription",
     ],
   },
   {
     name: "Teams",
     icon: UserGroupIcon,
-    description: "Share CI capacity across repositories in your GitHub organisation.",
+    description: "Unlimited GitHub Actions minutes for your whole organisation. Self-service only.",
     price: TEAM_RATE,
     billing: "USD per server / month",
     checkout: TEAM_CHECKOUT,
     action: "Get started with Teams",
+    excluded: [
+      "Server installation and configuration",
+      "Ongoing server administration and troubleshooting",
+    ],
+    optionalHeading: "Optional add-ons",
+    optional: [
+      "Docker registry cache",
+      "Local actions cache",
+      "Paid server installation and initial setup",
+    ],
     benefits: [
-      `Up to ${MAX_TEAM_SERVERS} servers`,
+      `Run on up to ${MAX_TEAM_SERVERS} servers`,
+      "Arm64, x86_64, and Apple Silicon",
       "Shared runners for your GitHub organisation",
       unlimitedUsage,
       "Usage reports by repository and team member",
@@ -192,17 +213,18 @@ const offers = [
     name: "Enterprise",
     billing: "Billed annually",
     icon: BuildingOffice2Icon,
-    description: "Manage larger fleets across multiple GitHub organisations.",
+    description: "GitHub Actions with advanced security controls and direct support.",
     checkout: ENTERPRISE_CONTACT,
-    optional: "Dedicated Actuated control-plane",
-    action: "Talk to us",
-    benefits: [
-      "Unlimited servers across multiple GitHub organisations",
-      unlimitedUsage,
-      "Usage reports across GitHub organisations",
+    optional: [
+      "Dedicated Actuated control-plane",
       "Egress filtering for HTTPS and DNS",
       "Private peering for agents",
-      "Fine-grained access to the GitHub API",
+    ],
+    action: "Talk to us",
+    benefitsHeading: "Everything in Teams, plus:",
+    benefits: [
+      "Unlimited servers for all your GitHub organisations",
+      "Usage reports across GitHub organisations",
       "Support via email & Slack",
     ],
   },
@@ -211,7 +233,7 @@ const offers = [
 function Offers({ selected, onSelect }) {
   return (
     <div className={styles.offers} role="radiogroup" aria-label="Choose a plan">
-      {offers.map(({ name, icon: Icon, description, price, billing, checkout, action, benefits, optional }) => (
+      {offers.map(({ name, icon: Icon, description, price, billing, checkout, action, benefits, benefitsHeading, optional, optionalHeading = "Additional options", excluded }) => (
         <section key={name} className={styles.offer} aria-label={name}>
           <h2>
             <label>
@@ -222,7 +244,7 @@ function Offers({ selected, onSelect }) {
           </h2>
           <p>{description}</p>
           <div className={styles.rate}>
-            <strong>{price ? `$${price}` : "Custom pricing"}</strong>
+            <strong>{price ? `$${price}` : "Custom"}</strong>
             <span>{billing}</span>
           </div>
           {checkout ? (
@@ -235,16 +257,31 @@ function Offers({ selected, onSelect }) {
             </button>
           )}
           <div className={styles.benefits}>
+            {benefitsHeading && (
+              <h3 className="mb-2 text-sm font-semibold">{benefitsHeading}</h3>
+            )}
             <ul>
               {benefits.map(benefit => (
                 <li key={benefit}><CheckIcon aria-hidden="true" />{benefit}</li>
               ))}
             </ul>
+            {excluded && (
+              <>
+                <h3 className="mt-4 mb-1 text-sm font-semibold">Not included</h3>
+                <ul className={styles.excluded}>
+                  {excluded.map(feature => (
+                    <li key={feature}><XMarkIcon aria-hidden="true" />{feature}</li>
+                  ))}
+                </ul>
+              </>
+            )}
             {optional && (
               <>
-                <h3 className="mt-4 mb-1 text-sm font-semibold">Additional options</h3>
+                <h3 className="mt-4 mb-1 text-sm font-semibold">{optionalHeading}</h3>
                 <ul>
-                  <li><CheckIcon aria-hidden="true" />{optional}</li>
+                  {optional.map(option => (
+                    <li key={option}><CheckIcon aria-hidden="true" />{option}</li>
+                  ))}
                 </ul>
               </>
             )}

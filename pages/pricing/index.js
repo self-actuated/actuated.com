@@ -6,8 +6,9 @@ import styles from '../../styles/pricing.module.css'
 
 const features = [
   'Managed control plane and runner provisioning',
-  'Linux on x86_64 and Arm, macOS on Apple Silicon',
+  'Linux on x86_64 and Arm64',
   'A fresh VM for every job',
+  'OTA updates and regularly updated base OS images',
   'actuated-cli and skills for your agents',
   'Usage reports for your GitHub account, repositories and users',
   'Unlimited minutes, CPUs, RAM and concurrency',
