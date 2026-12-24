@@ -73,6 +73,8 @@ One of our customers was excited to see this announcement because it means they 
 
 ## Super speedy transparent cache
 
+> Note: The transparent cache is only available users on the Actuated Enterprise plan. For users on the self-service plan, we recommend using the [SeaweedFS solution in the documentation](https://docs.actuated.com/tasks/local-github-cache/).
+
 This announcement is a close second favourite for us behind Auto Enrollment.
 
 One of the number one complaints about GitHub's hosted cache is that it's slow, especially from self-hosted runners.
