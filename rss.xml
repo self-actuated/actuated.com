@@ -4,7 +4,7 @@
         <title>Actuated - blog</title>
         <link>https://actuated.com</link>
         <description>Keep your team productive &amp; focused with blazing fast CI</description>
-        <lastBuildDate>Tue, 22 Dec 2026 17:59:19 GMT</lastBuildDate>
+        <lastBuildDate>Thu, 24 Dec 2026 09:05:05 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <image>
@@ -304,6 +304,9 @@ curl -LSsf https://get.actuated.com | \
 <li><a href="https://www.youtube.com/watch?v=AKJOkFSIpkU">Actuated Autoenrollment on Nested Virtualisation (DigitalOcean)</a> - the same approach can be used for GCP with Terraform, Ansible, or your own custom binary</li>
 </ul>
 <h2 id="super-speedy-transparent-cache">Super speedy transparent cache</h2>
+<blockquote>
+<p>Note: The transparent cache is only available users on the Actuated Enterprise plan. For users on the self-service plan, we recommend using the <a href="https://docs.actuated.com/tasks/local-github-cache/">SeaweedFS solution in the documentation</a>.</p>
+</blockquote>
 <p>This announcement is a close second favourite for us behind Auto Enrollment.</p>
 <p>One of the number one complaints about GitHub's hosted cache is that it's slow, especially from self-hosted runners.</p>
 <p><img src="/images/2025-10-q4-announcements/cache-speed.png" alt="Screenshot from a workflow showing MB/s"></p>
